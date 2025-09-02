@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Function to check if the user is an admin
+    function isAdmin() {
+      return isAuthenticated() && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // Allow authenticated users to read their own data in various collections
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Allow users to read and write their own loans
+    match /loans/{loanId} {
+      allow read, write: if isAuthenticated() && 
+        (resource.data.userId == request.auth.uid);
+    }
+
+    // Add specific rule for user-specific loans collection
+    match /loans/{userId}/loans/{loanId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Allow authenticated users to read admin actions that affect them
+    match /admin_actions/{actionId} {
+      allow read: if isAuthenticated() && 
+        (resource.data.userId == request.auth.uid);
+    }
+
+    match /adminActions/{actionId} {
+      allow read: if isAuthenticated() && 
+        (resource.data.userId == request.auth.uid);
+    }
+    
+    // System status can be read by anyone
+    match /system_status/{doc} {
+      allow read: if true;
+    }
+  }
+} 

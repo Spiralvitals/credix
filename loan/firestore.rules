@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "YOUR_ADMIN_EMAIL" ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true));
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function hasSubmittedKyc(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.kycStatus != null;
+    }
+    
+    function canAccessApp(userId) {
+      let user = get(/databases/$(database)/documents/users/$(userId));
+      return user.data.canAccessApp == true || user.data.kycStatus == 'verified';
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      allow write: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      
+      // Allow location updates in user subcollection
+      match /location/{document} {
+        allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+        allow write: if isAuthenticated() && request.auth.uid == userId;
+      }
+    }
+    
+    // Allow access to the main locations collection
+    match /locations/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Loans collection
+    match /loans/{loanId} {
+      allow read: if isAuthenticated() && 
+        (isAdmin() || 
+        (resource.data.userId == request.auth.uid && canAccessApp(request.auth.uid)));
+      allow write: if isAuthenticated() && 
+        (isAdmin() || 
+        (request.resource.data.userId == request.auth.uid && canAccessApp(request.auth.uid)));
+    }
+    
+    // User-specific loans subcollection
+    match /loans/{userId}/loans/{loanId} {
+      allow read: if isAuthenticated() && 
+        (isAdmin() || 
+        (userId == request.auth.uid && canAccessApp(userId)));
+      allow write: if isAuthenticated() && 
+        (isAdmin() || 
+        (userId == request.auth.uid && canAccessApp(userId)));
+    }
+    
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated() && 
+        (isAdmin() || 
+        (resource.data.userId == request.auth.uid && canAccessApp(request.auth.uid)));
+      allow write: if isAuthenticated() && 
+        (isAdmin() || 
+        (request.resource.data.userId == request.auth.uid && canAccessApp(request.auth.uid)));
+    }
+    
+    // Admin actions
+    match /admin_actions/{actionId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Support legacy collection name
+    match /adminActions/{actionId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow write: if isAdmin();
+    }
+    
+    // System status can be read by anyone
+    match /system_status/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+} 
