@@ -1,0 +1,2 @@
+C:/Users/arush/Downloads/site/loan/loan-l-g/admin/android/app/.cxx/RelWithDebInfo/6e6e5s24/x86_64/CMakeFiles/edit_cache.dir
+C:/Users/arush/Downloads/site/loan/loan-l-g/admin/android/app/.cxx/RelWithDebInfo/6e6e5s24/x86_64/CMakeFiles/rebuild_cache.dir

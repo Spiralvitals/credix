@@ -1,0 +1,2 @@
+C:/Users/arush/Downloads/site/loan/c/admin/android/app/.cxx/Debug/6r3k556q/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/Users/arush/Downloads/site/loan/c/admin/android/app/.cxx/Debug/6r3k556q/armeabi-v7a/CMakeFiles/rebuild_cache.dir

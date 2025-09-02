@@ -1,0 +1,211 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code related
+.vscode/
+*.code-workspace
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/flutter_export_environment.sh
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/build/
+**/build/app/outputs/
+**/*.apk
+**/*.aab
+**/*.dart.js
+**/*.js.map
+**/*.js
+**/*.part
+**/*.dart.snapshot
+**/*.dart.js.deps
+**/*.dart.js.map
+
+# Web related
+**/lib/generated_plugin_registrant.dart
+**/web/index.html
+**/web/favicon.png
+**/web/icons/
+**/web/manifest.json
+**/web/assets/
+**/web/version.json
+
+# Symbolication related
+**app.*.symbols
+
+# Obfuscation related
+**app.*.map.json
+
+# Android Studio/IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+.DS_Store
+
+# Android
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/app/.gradle/
+**/android/app/captures/
+**/android/app/build/
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/gradle/
+**/android/gradlew
+**/android/gradlew.bat
+
+# iOS
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.podspec
+**/ios/Pods/
+**/ios/Runner.xcworkspace/
+**/ios/Runner.xcodeproj/project.xcworkspace/
+**/ios/Runner.xcodeproj/xcuserdata/
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/Flutter.framework/
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/App.framework/
+**/ios/Flutter/Debug.xcconfig
+**/ios/Flutter/Release.xcconfig
+**/ios/Flutter/Profile.xcconfig
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/FlutterPluginRegistrant/
+**/ios/Flutter/Flutter.framework/
+
+# macOS
+**/macos/Flutter/Flutter.podspec
+**/macos/Flutter/FlutterMacOS.framework/
+**/macos/Flutter/FlutterMacOS.podspec
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+**/macos/.symlinks/
+**/macos/Flutter/Flutter-*/
+**/macos/Flutter/Flutter-*.podspec
+
+# Windows
+**/windows/flutter/generated_plugin_registrant.cc
+**/windows/flutter/generated_plugin_registrant.h
+**/windows/flutter/generated_plugins.cmake
+**/windows/flutter/generated_plugins.h
+**/windows/flutter/CMakeLists.txt
+**/windows/flutter/Flutter-Generated.xcconfig
+**/windows/flutter/Flutter-*.podspec
+**/windows/flutter/Flutter.podspec
+**/windows/flutter/Flutter.target.mk
+**/windows/flutter/Flutter.vcxproj
+**/windows/flutter/Flutter.vcxproj.filters
+
+# Linux
+**/linux/flutter/generated_plugin_registrant.cc
+**/linux/flutter/generated_plugin_registrant.h
+**/linux/flutter/generated_plugins.cmake
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration files
+*.orig
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Firebase
+**/firebase-debug.log
+**/firebase-debug.*.log
+**/firebase-*.log
+**/google-services.json
+**/GoogleService-Info.plist
+**/GoogleService-Info-*.plist
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+fastlane/readme.md
+
+# VS Code
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# IntelliJ
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Temp files
+*.tmp
+*.temp
+.temp/
+temp/
+
+# Misc
+.idea/
+.DS_Store
+*.pem
+*.p12
+*.key
+*.keystore
+*.jks
+*.cer
+*.crt
+*.der
+*.p7b
+*.p7c
+*.p7s
+*.p8
+*.p12
+*.pfx
+*.pem
+*.crt
+*.cer
+*.der
+*.p7b
+*.p7c
+*.p7s
+*.p8
+
+# Firebase config files
+**/google-services.json
+**/GoogleService-Info.plist
+**/.env
+**/.env.* 

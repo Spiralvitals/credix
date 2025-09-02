@@ -1,0 +1,111 @@
+// Firestore Rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Check if the user is an admin
+    function isAdmin() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // Check if user is accessing their own data
+    function isUser(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Users collection rules
+    match /users/{userId} {
+      // Admins can read all users and update any user's verification status
+      // Users can only read and update their own data
+      allow read: if isAdmin() || isUser(userId);
+      allow update: if isAdmin() || 
+        (isUser(userId) && 
+          !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['isAdmin', 'kycStatus']));
+      // Only the server can create new users (through Firebase Auth triggers)
+      allow create: if isAuthenticated() && !request.resource.data.isAdmin;
+    }
+    
+    // Loans collection rules
+    match /loans/{loanId} {
+      // Admins can read and update any loan
+      // Users can read and create their own loans, and update only specific fields
+      allow read: if isAdmin() || 
+        (isAuthenticated() && resource.data.userId == request.auth.uid);
+      
+      allow create: if isAuthenticated() && 
+        request.resource.data.userId == request.auth.uid && 
+        request.resource.data.status == 'pending';
+      
+      allow update: if isAdmin() || 
+        (isAuthenticated() && 
+          resource.data.userId == request.auth.uid && 
+          // Users can only update repayments data, not status or approval
+          !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['status', 'approvalDate', 'rejectionReason']));
+    }
+    
+    // Admin actions collection rules - only admins can write, but both can read
+    match /admin_actions/{actionId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+    
+    // User actions collection rules - users can write their own actions, admins can read all
+    match /user_actions/{actionId} {
+      allow read: if isAdmin();
+      allow create: if isAuthenticated() && 
+        request.resource.data.userId == request.auth.uid;
+    }
+    
+    // Payment logs - admins can read all, users can create and read their own
+    match /payments/{paymentId} {
+      allow read: if isAdmin() || 
+        (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated() && 
+        request.resource.data.userId == request.auth.uid;
+    }
+  }
+}
+
+// Storage Rules
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Check if the user is an admin
+    function isAdmin() {
+      return isAuthenticated() && 
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // User KYC documents - users can upload their own, admins can read all
+    match /kyc/{userId}/{document=**} {
+      allow read: if isAdmin() || request.auth.uid == userId;
+      allow write: if request.auth.uid == userId;
+    }
+    
+    // Loan documents - users can upload for their own loans, admins can read all
+    match /loans/{loanId}/{document=**} {
+      allow read: if isAdmin() || 
+        firestore.get(/databases/(default)/documents/loans/$(loanId)).data.userId == request.auth.uid;
+      allow write: if isAdmin() || 
+        firestore.get(/databases/(default)/documents/loans/$(loanId)).data.userId == request.auth.uid;
+    }
+    
+    // App assets - public read access
+    match /app_assets/{asset=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+} 

@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Function to check if the user is an admin
+    function isAdmin() {
+      return isAuthenticated() && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // Allow admins to read and write to all collections
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+    
+    // Allow users to read and write their own data
+    match /users/{userId} {
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      // Only allow admins to write to user documents
+      allow write: if isAdmin();
+    }
+    
+    // Allow users to read and write their own loans
+    match /loans/{loanId} {
+      allow read: if isAuthenticated() && 
+        (resource.data.userId == request.auth.uid || isAdmin());
+      // Only allow admins to create/update/delete loans
+      allow write: if isAdmin();
+    }
+    
+    // System status can be read by anyone
+    match /system_status/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+} 
