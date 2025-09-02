@@ -6,8 +6,6 @@ This repository contains two Flutter applications:
 
 ## ⚠️ IMPORTANT: Configuration Required
 
-**This codebase has been sanitized for client delivery. All Firebase credentials, API keys, and sensitive information have been removed and replaced with placeholder values.**
-
 **Before running the apps, you MUST configure your own Firebase projects and credentials. Please follow the setup guide below.**
 
 ## Project Structure
