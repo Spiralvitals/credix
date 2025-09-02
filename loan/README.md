@@ -1,7 +1,5 @@
 # Loan User App
 
-**⚠️ IMPORTANT: This app has been sanitized for client delivery. All credentials and personal information have been removed.**
-
 This is the user-facing loan application. For setup instructions, please refer to the main README.md file.
 
 ## Features
